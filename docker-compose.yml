@@ -1,0 +1,30 @@
+version: '3'
+services:
+
+  database:
+    image: postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: pass
+      POSTGRES_DB: taskdb
+    ports:
+      - "5432:5432"
+
+  backend:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    environment:
+      DB_HOST: database
+      DB_USER: postgres
+      DB_PASS: pass
+      DB_NAME: taskdb
+    depends_on:
+      - database
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "4200:4200"
+    depends_on:
+      - backend
